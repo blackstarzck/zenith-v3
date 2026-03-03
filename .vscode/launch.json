@@ -1,0 +1,38 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Frontend: Vite Dev Server",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run dev",
+      "cwd": "${workspaceFolder}/web"
+    },
+    {
+      "name": "Backend: Trader App",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "trader.app",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "args": [
+        "--source",
+        "upbit",
+        "--market",
+        "KRW-XRP",
+        "--initial-equity",
+        "500000"
+      ]
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Full Stack: Frontend + Backend",
+      "configurations": [
+        "Frontend: Vite Dev Server",
+        "Backend: Trader App"
+      ],
+      "stopAll": true
+    }
+  ]
+}
