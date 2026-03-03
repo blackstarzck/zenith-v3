@@ -1,0 +1,39 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Backend: Zenith API",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "zenith_bot.api_server",
+      "cwd": "${workspaceFolder}",
+      "envFile": "${workspaceFolder}/.env",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/src",
+        "DRY_RUN": "1",
+        "MARKET": "KRW-XRP",
+        "INITIAL_EQUITY_KRW": "500000",
+        "SUPABASE_ENABLED": "0"
+      },
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Frontend: Vite Dev Server",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm.cmd run dev",
+      "cwd": "${workspaceFolder}/frontend"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Run Frontend + Backend",
+      "configurations": [
+        "Frontend: Vite Dev Server",
+        "Backend: Zenith API"
+      ],
+      "stopAll": true
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+[project]
+name = "zenith-v2"
+version = "0.1.0"
+description = "Upbit XRP breakout-retest auto trader (15m/5m/1m)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "requests>=2.32.0",
+  "PyJWT>=2.8.0",
+  "python-dotenv>=1.0.1",
+  "fastapi>=0.115.0",
+  "uvicorn>=0.31.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0",
+]
+
+[project.scripts]
+zenith-bot = "zenith_bot.cli:main"
+zenith-api = "zenith_bot.api_server:main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
